@@ -1286,6 +1286,20 @@ details > summary:focus-visible {
   opacity: 1;
 }
 
+.approved-reference-logo-artwork {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.approved-reference-logo-artwork--dark {
+  padding: 16px;
+  border-radius: 4px;
+  background: #333;
+}
+
 .approved-reference-meta {
   min-width: 0;
   display: grid;

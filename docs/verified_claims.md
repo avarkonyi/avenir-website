@@ -1,6 +1,6 @@
 # Verified Claims — Avenir
 
-Last updated: 2026-10-19
+Last updated: 2026-11-28
 
 ## Owner confirmation — 19 October 2026
 
@@ -197,7 +197,7 @@ and until a separate OPTEN-specific proof document is approved.
 
 Partner names and logos are proof-controlled assets. Do not add partner names, logos, testimonials, relationship claims, or case-study wording to public code, copy, schema, seeds, or documentation unless public use has been explicitly approved and recorded.
 
-Approved public reference:
+Approved public references:
 
 - Public display name: AutoWallis Pest
 - Internal legal/proof entity: Wallis Motor Pest Kft.
@@ -226,6 +226,45 @@ Approved public reference:
 - Note: URL is used as the supplied/approved reference website. It does not create a separate BMW official-partner or manufacturer relationship claim.
 - Note: logo is used as supplied/approved artwork. Do not publish the consent
   PDF or other approval documents publicly.
+
+### FoxPost Kft. and PRÄZI-HUNGARIA Kft. (28 November 2026)
+
+Both signed website reference consents were reviewed. Approval date:
+26 November 2026. The owner supplied the logo URLs and explicitly confirmed
+on 28 November 2026 that Avenir provides **Objektumőrzés** for both companies.
+
+| Public / legal entity | Local logo | Public card destination | Private consent source |
+| --- | --- | --- | --- |
+| FoxPost Kft. | `public/references/foxpost.svg` | `https://foxpost.hu` | `AFM_hozzájárulás_2026.11.26..pdf` |
+| PRÄZI-HUNGARIA Kft. | `public/references/praezi-group.png` | `https://praezi.com` | `scan_20261126134903.pdf` |
+
+- Status: approved for the `www.afm.hu` homepage reference cards, using the
+  existing HU/EN/DE reference-section locale policy.
+- Proof custodian / publication approver: Avenir website owner. The signed
+  originals remain privately held by the owner; they are not repository or
+  public download assets. Retain them in the controlled internal proof archive.
+- Allowed: company name, supplied company logo and the owner-confirmed service
+  type `objektumorzes`. No reception/gatehouse service is asserted for either.
+- Supplied artwork sources:
+  `https://foxpost.hu/img/foxpost-logo-square.svg` and
+  `https://praezi.com/wp-content/uploads/2024/08/praezi-logo-white-300x62.png`.
+  FOXPOST's nonvisual Illustrator metadata/foreignObject was removed; its
+  vector artwork is preserved. PRÄZI's supplied PNG is unchanged and displayed
+  on a dark background.
+- The PRÄZI GROUP artwork and group website identify the supplied brand asset;
+  the reference relationship is **PRÄZI-HUNGARIA Kft. only**, not the whole group.
+- No testimonial, case study, endorsement, performance/result claim, staff or
+  site details, or broader group relationship is authorized by these cards.
+- No expansion to social posts, tender packs, service-page references, or
+  structured-data relationship claims is implied.
+- Withdrawal: written notice to `info@afm.hu`; remove the reference within
+  **5 working days** of withdrawal. No fixed expiry is stated in the consents;
+  the owner must track withdrawal and continued approval.
+- Do not publish signatures, signatory contact details, or the signed PDFs.
+- The separately supplied `SODEXO.pdf` is tender-specific performance evidence
+  for a different customer. It is not public-use approval for a Sodexo card and
+  does not establish these companies' service mapping; that mapping comes from
+  the owner's explicit confirmation above.
 
 For each approved logo, record:
 

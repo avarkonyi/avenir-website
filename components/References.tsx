@@ -68,15 +68,19 @@ export async function References({
               aria-label={getReferenceAriaLabel(locale, reference)}
             >
               <div className="approved-reference-logo-frame">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={reference.logoPath}
-                  alt={getReferenceAlt(locale, reference)}
-                  width={180}
-                  height={76}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div className={reference.logoBackground === "dark"
+                  ? "approved-reference-logo-artwork approved-reference-logo-artwork--dark"
+                  : "approved-reference-logo-artwork"}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={reference.logoPath}
+                    alt={getReferenceAlt(locale, reference)}
+                    width={180}
+                    height={76}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </div>
               <div className="approved-reference-meta">
                 <div>
