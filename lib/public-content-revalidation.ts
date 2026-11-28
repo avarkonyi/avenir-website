@@ -1,4 +1,6 @@
 import { NEWS_PUBLIC_LOCALES, newsDetailHref, newsIndexPath } from "./news-routing";
+import { updateTag } from "next/cache";
+import { PUBLIC_CONTENT_CACHE_TAG } from "./public-cache-policy";
 
 type RevalidatePath = (path: string, type?: "layout" | "page") => void;
 
@@ -6,7 +8,9 @@ type RevalidatePath = (path: string, type?: "layout" | "page") => void;
 export function revalidatePublicContent(
   revalidatePath: RevalidatePath,
   { sitemap = false }: { sitemap?: boolean } = {},
+  expireTag: (tag: string) => void = updateTag,
 ): void {
+  expireTag(PUBLIC_CONTENT_CACHE_TAG);
   revalidatePath("/[locale]", "layout");
   if (sitemap) revalidatePath("/sitemap.xml");
 }

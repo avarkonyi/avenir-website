@@ -3,14 +3,13 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Geist, Barlow_Condensed } from "next/font/google";
-import { and, asc, eq } from "drizzle-orm";
 import "../globals.css";
 import { LOCALES } from "@/lib/i18n";
 import { JsonLd } from "@/components/JsonLd";
 import { AnalyticsConsentBanner } from "@/components/analytics/AnalyticsConsentBanner";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { AhrefsAnalytics } from "@/components/analytics/AhrefsAnalytics";
-import { db, certifications } from "@/lib/db";
+import { getPublicCertifications } from "@/lib/db/queries/public-content";
 import { localizeCertificationText } from "@/lib/homepage-content";
 import { getLocaleAccessibility } from "@/lib/locale-accessibility";
 import {
@@ -91,33 +90,6 @@ export async function generateMetadata({
   };
 }
 
-const CERT_SCHEMA_COLS = {
-  hu: {
-    fullName: certifications.fullNameHu,
-    description: certifications.descriptionHu,
-  },
-  en: {
-    fullName: certifications.fullNameEn,
-    description: certifications.descriptionEn,
-  },
-  de: {
-    fullName: certifications.fullNameDe,
-    description: certifications.descriptionDe,
-  },
-  zh: {
-    fullName: certifications.fullNameZh,
-    description: certifications.descriptionZh,
-  },
-  ko: {
-    fullName: certifications.fullNameEn,
-    description: certifications.descriptionEn,
-  },
-  fr: {
-    fullName: certifications.fullNameEn,
-    description: certifications.descriptionEn,
-  },
-} as const;
-
 export default async function LocaleLayout({
   children,
   params,
@@ -131,29 +103,7 @@ export default async function LocaleLayout({
   // JSON-LD: services and certifications are per-locale DB-backed.
   // Missing translated certification prose is omitted rather than replaced
   // with a different language. Stable credential names remain available.
-  const certCols = CERT_SCHEMA_COLS[seoLocale] ?? CERT_SCHEMA_COLS.hu;
-  const certRows = await db
-    .select({
-      slug: certifications.slug,
-      name: certifications.name,
-      fullName: certCols.fullName,
-      description: certCols.description,
-      credentialCategory: certifications.credentialCategory,
-      issuer: certifications.issuer,
-      issuerUrl: certifications.issuerUrl,
-      issuedDate: certifications.issuedDate,
-      expiresDate: certifications.expiresDate,
-      standardCode: certifications.standardCode,
-      certificateNumber: certifications.certificateNumber,
-      accreditationBody: certifications.accreditationBody,
-      accreditationNumber: certifications.accreditationNumber,
-      pdfUrl: certifications.pdfUrl,
-    })
-    .from(certifications)
-    .where(
-      and(eq(certifications.active, true), eq(certifications.isPublished, true)),
-    )
-    .orderBy(asc(certifications.sortOrder));
+  const certRows = await getPublicCertifications(locale);
   const certs: CertSchemaInput[] = certRows.map((cert) => ({
     ...cert,
     fullName: localizeCertificationText(locale, cert.fullName, cert.slug, "fullName") ?? cert.name,

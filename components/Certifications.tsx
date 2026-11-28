@@ -1,45 +1,9 @@
 import { localizeCredentialCategory } from "@/lib/schema-locale-copy";
-import { and, asc, eq } from "drizzle-orm";
 import type { Translation } from "@/lib/i18n";
-import { db, certifications } from "@/lib/db";
+import { getPublicCertifications } from "@/lib/db/queries/public-content";
 import { localizeCertificationText } from "@/lib/homepage-content";
 import { TrustCenterCallout } from "@/components/TrustCenterCallout";
 import { credentialId, SEO_DATA } from "@/lib/seo-data";
-
-// Locale-conditional column map for the wide-column-per-locale schema.
-// Mirrors the NEWS_COLS pattern in app/[locale]/page.tsx.
-const CERTS_COLS = {
-  hu: {
-    fullName: certifications.fullNameHu,
-    description: certifications.descriptionHu,
-    scope: certifications.scopeHu,
-  },
-  en: {
-    fullName: certifications.fullNameEn,
-    description: certifications.descriptionEn,
-    scope: certifications.scopeEn,
-  },
-  de: {
-    fullName: certifications.fullNameDe,
-    description: certifications.descriptionDe,
-    scope: certifications.scopeDe,
-  },
-  zh: {
-    fullName: certifications.fullNameZh,
-    description: certifications.descriptionZh,
-    scope: certifications.scopeZh,
-  },
-  ko: {
-    fullName: certifications.fullNameEn,
-    description: certifications.descriptionEn,
-    scope: certifications.scopeEn,
-  },
-  fr: {
-    fullName: certifications.fullNameEn,
-    description: certifications.descriptionEn,
-    scope: certifications.scopeEn,
-  },
-} as const;
 
 function formatDate(iso: string | null, locale: string): string {
   if (!iso) return "";
@@ -149,34 +113,7 @@ export async function Certifications({
   t: Translation;
   locale: string;
 }) {
-  const cols =
-    CERTS_COLS[locale as keyof typeof CERTS_COLS] ?? CERTS_COLS.hu;
-  const rows = await db
-    .select({
-      id: certifications.id,
-      slug: certifications.slug,
-      name: certifications.name,
-      standardCode: certifications.standardCode,
-      certificateNumber: certifications.certificateNumber,
-      fullName: cols.fullName,
-      description: cols.description,
-      scope: cols.scope,
-      issuer: certifications.issuer,
-      issuerUrl: certifications.issuerUrl,
-      accreditationBody: certifications.accreditationBody,
-      accreditationNumber: certifications.accreditationNumber,
-      verifyUrl: certifications.verifyUrl,
-      issuedDate: certifications.issuedDate,
-      expiresDate: certifications.expiresDate,
-      credentialCategory: certifications.credentialCategory,
-      logoUrl: certifications.logoUrl,
-      pdfUrl: certifications.pdfUrl,
-    })
-    .from(certifications)
-    .where(
-      and(eq(certifications.active, true), eq(certifications.isPublished, true)),
-    )
-    .orderBy(asc(certifications.sortOrder));
+  const rows = await getPublicCertifications(locale);
   const certRows: CertRow[] = rows.map((row) => ({
     ...row,
     fullName: localizeCertificationText(locale, row.fullName, row.slug, "fullName") ?? row.name,

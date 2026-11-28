@@ -1,7 +1,8 @@
 "use server";
 
 import { and, eq, isNull, ne } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { PUBLIC_NEWS_CACHE_TAG } from "@/lib/public-cache-policy";
 import { db, news } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin/require-admin";
 import { sanitizeDbErrorMessage } from "@/lib/db/redact";
@@ -122,6 +123,7 @@ function revalidateNewsViews(
   newsId?: number,
   slugs: readonly (string | null | undefined)[] = [],
 ) {
+  updateTag(PUBLIC_NEWS_CACHE_TAG);
   revalidatePath("/admin/news");
   if (newsId !== undefined) {
     revalidatePath(`/admin/news/${newsId}/edit`);

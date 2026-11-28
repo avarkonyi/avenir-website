@@ -1,4 +1,5 @@
 import { databaseErrorDiagnostic } from "@/lib/db/error-diagnostic";
+import { cachePublicQuery } from "@/lib/db/public-cache";
 import { cache } from "react";
 import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { db, services } from "@/lib/db";
@@ -90,7 +91,9 @@ async function loadActiveTopLevelServices(
   });
 }
 
-export const getActiveTopLevelServices = cache(loadActiveTopLevelServices);
+export const getActiveTopLevelServices = cache(
+  cachePublicQuery("services-top-level", loadActiveTopLevelServices),
+);
 
 // ────────────────────────────────────────────────────────────────────────
 // Service detail page queries (P5 Phase 1)
@@ -368,7 +371,7 @@ async function loadPublishedServiceDetailBySlug(
 }
 
 export const getPublishedServiceDetailBySlug = cache(
-  loadPublishedServiceDetailBySlug,
+  cachePublicQuery("service-detail", loadPublishedServiceDetailBySlug),
 );
 
 // All published+active service slugs, used by:
@@ -475,8 +478,13 @@ async function loadAllPublishedServicePaths(): Promise<
   );
 }
 
-export const getAllPublishedServicePaths = cache(
-  loadAllPublishedServicePaths,
+const cachedServicePaths = cachePublicQuery("service-paths", loadAllPublishedServicePaths);
+export const getAllPublishedServicePaths = cache(async (): Promise<PublishedServicePath[]> =>
+  (await cachedServicePaths()).map((path) => ({
+    ...path,
+    // Next's persistent data cache serializes Dates as ISO strings.
+    updatedAt: path.updatedAt ? new Date(path.updatedAt) : undefined,
+  })),
 );
 
 export async function getAllPublishedServicePathsForBuild(
@@ -557,21 +565,9 @@ export function getPublishedServicesBySlugsForPublic(
 async function loadPublishedServiceLocalesBySlug(
   slug: string,
 ): Promise<Locale[]> {
-  const [row] = await db
-    .select(SERVICE_READINESS_SELECT)
-    .from(services)
-    .where(
-      and(
-        eq(services.slug, slug),
-        eq(services.isPublished, true),
-        eq(services.isActive, true),
-      ),
-    )
-    .limit(1);
-
-  if (!row) return [];
-
-  return LOCALES.filter((locale) => hasRequiredDetailFields(row, locale));
+  return (await getAllPublishedServicePaths())
+    .filter((path) => path.slug === slug)
+    .map((path) => path.locale);
 }
 
 export const getPublishedServiceLocalesBySlug = cache(
@@ -638,4 +634,6 @@ async function loadPublishedServicesBySlugs(
     });
 }
 
-export const getPublishedServicesBySlugs = cache(loadPublishedServicesBySlugs);
+export const getPublishedServicesBySlugs = cache(
+  cachePublicQuery("service-related-cards", loadPublishedServicesBySlugs),
+);
