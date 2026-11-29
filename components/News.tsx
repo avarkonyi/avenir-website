@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 import type { Translation } from "@/lib/i18n";
-import { getSafePublicImageSrc } from "@/lib/safe-public-image";
+import { getNewsImageQuality, getNewsImageSrc } from "@/lib/news-presentation";
 import { Icon } from "./Icon";
 import { AvenirLogo } from "./AvenirLogo";
 
@@ -51,7 +51,7 @@ export function News({
   const modalCloseButtonRef = useRef<HTMLButtonElement>(null);
   const lastActivatorRef = useRef<HTMLElement | null>(null);
   const wasModalOpenRef = useRef(false);
-  const activeImageUrl = getSafePublicImageSrc(active?.imageUrl);
+  const activeImageUrl = getNewsImageSrc(active?.imageUrl);
   const activeTitleId = active ? `news-modal-title-${active.id}` : undefined;
   const activeBodyId = active ? `news-modal-body-${active.id}` : undefined;
 
@@ -244,7 +244,7 @@ export function News({
                   alt=""
                   fill
                   sizes="(max-width: 820px) calc(100vw - 48px), 760px"
-                  quality={88}
+                  quality={getNewsImageQuality(active?.imageUrl, 88)}
                   style={{ objectFit: "cover" }}
                 />
                 <div
@@ -336,7 +336,7 @@ function NewsCardContent({
   locale: string;
   cta: string;
 }) {
-  const imageUrl = getSafePublicImageSrc(article.imageUrl);
+  const imageUrl = getNewsImageSrc(article.imageUrl);
 
   return (
     <>
@@ -356,7 +356,7 @@ function NewsCardContent({
               alt=""
               fill
               sizes="(max-width: 768px) 100vw, 540px"
-              quality={85}
+              quality={getNewsImageQuality(article.imageUrl, 85)}
               style={{ objectFit: "cover" }}
             />
             <div

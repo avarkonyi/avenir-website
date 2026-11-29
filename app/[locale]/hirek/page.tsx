@@ -11,7 +11,7 @@ import { Icon } from "@/components/Icon";
 import { getTranslation } from "@/lib/i18n";
 import { getPublishedNewsIndexForPublic } from "@/lib/db/queries/news";
 import { SEO_DATA } from "@/lib/seo-data";
-import { getSafePublicImageSrc } from "@/lib/safe-public-image";
+import { getNewsImageQuality, getNewsImageSrc } from "@/lib/news-presentation";
 import {
   NEWS_PUBLIC_LOCALES,
   isIndexableNewsLocale,
@@ -182,7 +182,7 @@ export default async function NewsIndexPage({
               }}
             >
               {articles.map((article) => {
-                const imageUrl = getSafePublicImageSrc(article.imageUrl);
+                const imageUrl = getNewsImageSrc(article.imageUrl);
 
                 return (
                   <Link
@@ -206,7 +206,7 @@ export default async function NewsIndexPage({
                             alt=""
                             fill
                             sizes="(max-width: 768px) 100vw, 460px"
-                            quality={85}
+                            quality={getNewsImageQuality(article.imageUrl, 85)}
                             style={{ objectFit: "cover" }}
                           />
                           <div

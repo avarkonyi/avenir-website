@@ -17,6 +17,7 @@ import "./privacy-ga4-processor.test.ts";
 import "./certification-seed.test.ts";
 import "./iso-certification-proof.test.ts";
 import "./news-localization.test.ts";
+import "./news-presentation.test.tsx";
 import "./ux-safety-cleanup.test.tsx";
 import "./response-time-governance.test.ts";
 import "./approved-references.test.tsx";
