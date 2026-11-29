@@ -1,4 +1,5 @@
 import "./setup-next-test-runtime.ts";
+import "./dependency-baseline.test.ts";
 import "./public-data-cache.test.ts";
 import "./news-public-snapshot.test.ts";
 import "./contact-schema.test.ts";

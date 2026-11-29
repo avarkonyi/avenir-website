@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import test, { type TestContext } from "node:test";
 
 const require = createRequire(import.meta.url);
-const { IncrementalCache } = require("next/dist/server/lib/incremental-cache");
+const { IncrementalCache } = require("next/dist/server/lib/incremental-cache") as typeof import("next/dist/server/lib/incremental-cache");
 
 function isolate(t: TestContext) {
   const runtime = globalThis as typeof globalThis & { __incrementalCache?: InstanceType<typeof IncrementalCache> };
@@ -15,19 +15,25 @@ function isolate(t: TestContext) {
   tagsManifest.clear();
   const env = process.env;
   process.env = { ...env, DATABASE_URL: "postgresql://user:private-password@staging.invalid/db", VERCEL_GIT_COMMIT_SHA: "cache-test" };
-  const incrementalCache = new IncrementalCache({
-    dev: false, requestHeaders: {}, flushToDisk: false,
-    fs: require("next/dist/server/lib/node-fs-methods").nodeFs,
-    serverDistDir: ".next/server",
-    maxMemoryCacheSize: 2_000_000,
-    getPrerenderManifest: () => ({ version: 4, routes: {}, dynamicRoutes: {}, notFoundRoutes: [], preview: { previewModeId: "test-preview" } }),
-  });
-  runtime.__incrementalCache = incrementalCache;
   t.after(() => {
     runtime.__incrementalCache = previous; process.env = env;
     tagsManifest.clear();
     for (const [key, value] of previousTags) tagsManifest.set(key, value);
   });
+  const preview = {
+    previewModeId: "test-preview",
+    previewModeSigningKey: "test-signing-key",
+    previewModeEncryptionKey: "test-encryption-key",
+  };
+  const incrementalCache = new IncrementalCache({
+    dev: false, requestHeaders: {}, flushToDisk: false,
+    fs: require("next/dist/server/lib/node-fs-methods").nodeFs,
+    serverDistDir: ".next/server",
+    maxMemoryCacheSize: 2_000_000,
+    previewProps: preview,
+    prerenderManifest: { version: 4, routes: {}, dynamicRoutes: {}, notFoundRoutes: [], preview },
+  });
+  runtime.__incrementalCache = incrementalCache;
   return incrementalCache;
 }
 
