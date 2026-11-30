@@ -26,18 +26,27 @@ export const revalidate = 3600;
 
 const INDEX_COPY: Record<
   NewsPublicLocale,
-  { readonly title: string; readonly description: string; readonly h1: string }
+  {
+    readonly title: string;
+    readonly description: string;
+    readonly metaDescription?: string;
+    readonly h1: string;
+  }
 > = {
   hu: {
     title: `Hírek és tudásanyag - ${SEO_DATA.legalNameShort}`,
     description:
       "Avenir hírek, szakmai cikkek és facility management témájú tudásanyagok vállalati döntéshozóknak.",
+    metaDescription:
+      "Avenir hírek, szakmai cikkek és facility management témájú tudásanyagok vállalati döntéshozóknak, a cég és szolgáltatásai újdonságaival.",
     h1: "Hírek és tudásanyag",
   },
   en: {
     title: `News and Knowledge Base - ${SEO_DATA.legalNameShort}`,
     description:
       "Avenir news, company updates and facility-management articles for business decision-makers.",
+    metaDescription:
+      "Avenir news, company updates and facility-management articles for business decision-makers, covering our services and developments at the company.",
     h1: "News and knowledge base",
   },
   de: {
@@ -69,7 +78,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale,
     title: copy.title,
-    description: copy.description,
+    description: copy.metaDescription ?? copy.description,
     url,
     index: indexable,
     languages: newsAlternateLanguages(null, NEWS_PUBLIC_LOCALES),

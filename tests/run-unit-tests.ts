@@ -34,6 +34,7 @@ import "./db-redact.test.ts";
 import "./meta-description.test.ts";
 import "./url-case.test.ts";
 import "./page-metadata.test.ts";
+import "./utility-meta-descriptions.test.ts";
 import "./public-content-revalidation.test.ts";
 import "./legal-metadata.test.ts";
 import "./legal-content.test.ts";
