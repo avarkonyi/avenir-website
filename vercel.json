@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "codex/approved-references-nov28": false
+    }
+  },
   "regions": ["fra1"],
   "crons": [
     { "path": "/api/cron/redis-health", "schedule": "0 6 * * *" }

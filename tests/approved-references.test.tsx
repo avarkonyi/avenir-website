@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -13,8 +13,8 @@ import {
 } from "../lib/references";
 import { hu } from "../lib/i18n/hu";
 
-test("AutoWallis Pest is the only approved source reference and uses the supplied asset", () => {
-  assert.equal(APPROVED_HOMEPAGE_REFERENCES.length, 1);
+test("AutoWallis Pest remains the first approved reference with unchanged scope", () => {
+  assert.equal(APPROVED_HOMEPAGE_REFERENCES.length, 3);
   const [reference] = APPROVED_HOMEPAGE_REFERENCES;
 
   assert.equal(reference.key, "autowallis-pest");
@@ -39,8 +39,61 @@ test("reference section renders only for HU/EN/DE and stays hidden for partial l
   assert.equal(shouldRenderHomepageReferences("zh"), false);
   assert.equal(shouldRenderHomepageReferences("ko"), false);
 
-  assert.equal(getApprovedHomepageReferences("hu").length, 1);
+  for (const locale of ["hu", "en", "de"]) {
+    assert.equal(getApprovedHomepageReferences(locale).length, 3);
+  }
   assert.equal(getApprovedHomepageReferences("zh").length, 0);
+});
+
+test("FoxPost and PRÄZI-HUNGARIA references use only owner-confirmed guarding scope", () => {
+  assert.deepEqual(APPROVED_HOMEPAGE_REFERENCES.map(({ key }) => key), [
+    "autowallis-pest", "foxpost", "praezi-hungaria",
+  ]);
+
+  for (const [key, displayName, websiteUrl] of [
+    ["foxpost", "FoxPost Kft.", "https://foxpost.hu"],
+    ["praezi-hungaria", "PRÄZI-HUNGARIA Kft.", "https://praezi.com"],
+  ]) {
+    const reference = APPROVED_HOMEPAGE_REFERENCES.find((entry) => entry.key === key);
+    assert.ok(reference);
+    assert.equal(reference.displayName, displayName);
+    assert.equal(reference.legalEntity, displayName);
+    assert.equal(reference.websiteUrl, websiteUrl);
+    assert.equal(reference.approved, true);
+    assert.equal(reference.usageApproved, true);
+    assert.deepEqual(reference.services, ["objektumorzes"]);
+    assert.ok(existsSync(path.join(process.cwd(), "public", reference.logoPath)));
+  }
+});
+
+test("new reference cards render accessible local logos and exactly one guarding chip", async () => {
+  for (const locale of ["hu", "en", "de"]) {
+    const html = renderToStaticMarkup(await References({ t: hu, locale }));
+    const cards = html.match(/<a\b[\s\S]*?<\/a>/g) ?? [];
+    assert.equal(cards.length, 3);
+    for (const card of cards.slice(1)) {
+      assert.ok(card.includes('target="_blank"'));
+      assert.ok(card.includes('rel="noopener noreferrer"'));
+      assert.ok(card.includes('aria-label="'));
+      assert.ok(card.includes('alt="'));
+      assert.ok(card.includes('src="/references/'));
+      assert.equal((card.match(/class="approved-reference-chip"/g) ?? []).length, 1);
+      assert.ok(card.includes(getReferenceServiceChips(locale, ["objektumorzes"])[0]));
+      assert.equal(card.includes(getReferenceServiceChips(locale, ["portaszolgalat"])[0]), false);
+    }
+    assert.ok(html.includes("approved-reference-logo-artwork--dark"));
+    assert.equal(html.includes("SODEXO"), false);
+    assert.equal(html.includes(".pdf"), false);
+  }
+});
+
+test("FoxPost SVG contains only inert artwork without Illustrator payload or external resources", () => {
+  const svg = readFileSync("public/references/foxpost.svg", "utf8");
+  assert.match(svg, /viewBox="0 0 129 129"/);
+  assert.match(svg, /width="129" height="129"/);
+  for (const forbidden of [/<!DOCTYPE/i, /<!ENTITY/i, /<script/i, /foreignObject/i, /aipgf/i, /\son\w+=/i, /\bhref=/i, /url\(/i]) {
+    assert.doesNotMatch(svg, forbidden);
+  }
 });
 
 test("reference service chips are locale-specific and limited to the approved services", () => {

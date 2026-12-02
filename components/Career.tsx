@@ -1,25 +1,9 @@
-import { asc, eq } from "drizzle-orm";
 import Link from "next/link";
 import type { Translation } from "@/lib/i18n";
-import { db, positions } from "@/lib/db";
+import { getPublicPositions } from "@/lib/db/queries/public-content";
 import { getCareerPrivacyNotice } from "@/lib/locale-ui-helpers";
 import { localizeCareerField } from "@/lib/homepage-content";
 import { Icon } from "./Icon";
-
-// Per-locale column selection. Resolves audit P0-3: positions used to
-// render HU strings on /en, /de, /zh. The DB schema now stores all four
-// locales (migration 0003_localize_positions); the component picks the
-// right column based on the URL locale prop.
-const LOCALE_COLS = {
-  hu: { title: positions.titleHu, location: positions.locationHu, type: positions.typeHu },
-  en: { title: positions.titleEn, location: positions.locationEn, type: positions.typeEn },
-  de: { title: positions.titleDe, location: positions.locationDe, type: positions.typeDe },
-  zh: { title: positions.titleZh, location: positions.locationZh, type: positions.typeZh },
-  ko: { title: positions.titleEn, location: positions.locationEn, type: positions.typeEn },
-  fr: { title: positions.titleEn, location: positions.locationEn, type: positions.typeEn },
-} as const;
-
-type Locale = keyof typeof LOCALE_COLS;
 
 type CareerFallbacks = {
   readonly titles?: Readonly<Record<string, string>>;
@@ -38,20 +22,9 @@ export async function Career({
   t: Translation;
   locale: string;
 }) {
-  const cols = LOCALE_COLS[(locale in LOCALE_COLS ? locale : "hu") as Locale];
   const careerFallbacks = (t as TranslationWithCareerFallbacks).careerFallbacks;
   const privacyNotice = getCareerPrivacyNotice(locale);
-  const rows = await db
-    .select({
-      id: positions.id,
-      title: cols.title,
-      location: cols.location,
-      type: cols.type,
-      applyEmail: positions.applyEmail,
-    })
-    .from(positions)
-    .where(eq(positions.active, true))
-    .orderBy(asc(positions.sortOrder));
+  const rows = await getPublicPositions(locale);
 
   return (
     <section id="career" style={{ padding: "100px 5vw", background: "#fff" }}>

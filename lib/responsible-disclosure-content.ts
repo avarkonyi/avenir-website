@@ -35,7 +35,7 @@ const RESPONSIBLE_DISCLOSURE_CONTENT: Record<
     intro:
       "Ezen az oldalon keresztül a www.afm.hu weboldallal kapcsolatos technikai biztonsági hibák felelős bejelentéséhez adunk útmutatást.",
     description:
-      "Útmutató a www.afm.hu weboldallal kapcsolatos technikai biztonsági hibák felelős bejelentéséhez.",
+      "A www.afm.hu technikai biztonsági hibáinak felelős bejelentése: kapcsolattartók, szükséges információk, hatókör és kárminimalizálási útmutató.",
     sections: [
       {
         id: "cel",
@@ -101,7 +101,7 @@ const RESPONSIBLE_DISCLOSURE_CONTENT: Record<
     intro:
       "This page explains how to responsibly report technical security issues related to the www.afm.hu website.",
     description:
-      "Guidance for responsibly reporting technical security issues related to the www.afm.hu website.",
+      "How to responsibly report technical security issues on www.afm.hu: contacts, information to include, testing scope and guidance on minimising harm.",
     sections: [
       {
         id: "purpose",

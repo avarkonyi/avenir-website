@@ -7,6 +7,7 @@ export type ApprovedHomepageReference = {
   readonly displayName: string;
   readonly legalEntity: string;
   readonly logoPath: string;
+  readonly logoBackground?: "dark";
   readonly websiteUrl: string;
   readonly alt: Readonly<Record<"hu" | "en" | "de", string>>;
   readonly description: Readonly<Record<"hu" | "en" | "de", string>>;
@@ -39,6 +40,57 @@ export const APPROVED_HOMEPAGE_REFERENCES: readonly ApprovedHomepageReference[] 
       de: "Offizielle Website von AutoWallis Pest öffnen",
     },
     services: ["objektumorzes", "portaszolgalat"],
+    approved: true,
+    usageApproved: true,
+  },
+  {
+    key: "foxpost",
+    displayName: "FoxPost Kft.",
+    legalEntity: "FoxPost Kft.",
+    logoPath: "/references/foxpost.svg",
+    websiteUrl: "https://foxpost.hu",
+    alt: {
+      hu: "FoxPost logó",
+      en: "FoxPost logo",
+      de: "Logo von FoxPost",
+    },
+    description: {
+      hu: "Objektumőrzés a FoxPost számára.",
+      en: "On-site security guarding for FoxPost.",
+      de: "Objektschutz vor Ort für FoxPost.",
+    },
+    ariaLabel: {
+      hu: "FoxPost hivatalos weboldal megnyitása",
+      en: "Open FoxPost official website",
+      de: "Offizielle Website von FoxPost öffnen",
+    },
+    services: ["objektumorzes"],
+    approved: true,
+    usageApproved: true,
+  },
+  {
+    key: "praezi-hungaria",
+    displayName: "PRÄZI-HUNGARIA Kft.",
+    legalEntity: "PRÄZI-HUNGARIA Kft.",
+    logoPath: "/references/praezi-group.png",
+    logoBackground: "dark",
+    websiteUrl: "https://praezi.com",
+    alt: {
+      hu: "PRÄZI GROUP logó, PRÄZI-HUNGARIA Kft. referencia",
+      en: "PRÄZI GROUP logo for PRÄZI-HUNGARIA Kft.",
+      de: "PRÄZI GROUP Logo für PRÄZI-HUNGARIA Kft.",
+    },
+    description: {
+      hu: "Objektumőrzés a PRÄZI-HUNGARIA Kft. számára.",
+      en: "On-site security guarding for PRÄZI-HUNGARIA Kft.",
+      de: "Objektschutz vor Ort für PRÄZI-HUNGARIA Kft.",
+    },
+    ariaLabel: {
+      hu: "PRÄZI-HUNGARIA referencia: a PRÄZI GROUP weboldalának megnyitása",
+      en: "PRÄZI-HUNGARIA reference: open the PRÄZI GROUP website",
+      de: "PRÄZI-HUNGARIA Referenz: Website der PRÄZI GROUP öffnen",
+    },
+    services: ["objektumorzes"],
     approved: true,
     usageApproved: true,
   },

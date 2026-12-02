@@ -16,10 +16,8 @@ import {
   getPublishedNewsLocalesForSlugForPublic,
 } from "@/lib/db/queries/news";
 import { SEO_DATA } from "@/lib/seo-data";
-import {
-  getSafeAbsolutePublicImageUrl,
-  getSafePublicImageSrc,
-} from "@/lib/safe-public-image";
+import { getSafeAbsolutePublicImageUrl } from "@/lib/safe-public-image";
+import { getNewsImageQuality, getNewsImageSrc, getNewsSeoTitle } from "@/lib/news-presentation";
 import {
   isIndexableNewsLocale,
   isPublicNewsLocale,
@@ -42,7 +40,7 @@ export async function generateStaticParams() {
 
 function articleMetadataImageUrl(imageUrl: string | null): string {
   return (
-    getSafeAbsolutePublicImageUrl(imageUrl, SEO_DATA.url) ??
+    getSafeAbsolutePublicImageUrl(getNewsImageSrc(imageUrl), SEO_DATA.url) ??
     SEO_DATA.ogImageUrl
   );
 }
@@ -85,7 +83,7 @@ export async function generateMetadata({
     "article metadata alternates",
   );
   const url = newsDetailUrl(locale, article.slug);
-  const title = `${article.title} - ${SEO_DATA.legalNameShort}`;
+  const title = getNewsSeoTitle(locale, article.slug, article.title);
   const image = articleMetadataImageUrl(article.imageUrl);
   const indexable = isIndexableNewsLocale(locale);
 
@@ -150,7 +148,7 @@ export default async function NewsDetailPage({
   const t = getTranslation(locale);
   const url = newsDetailUrl(locale, article.slug);
   const image = articleMetadataImageUrl(article.imageUrl);
-  const coverImage = getSafePublicImageSrc(article.imageUrl);
+  const coverImage = getNewsImageSrc(article.imageUrl);
   const indexPath = newsIndexPath(locale);
   const indexUrl = newsIndexUrl(locale);
 
@@ -304,7 +302,7 @@ export default async function NewsDetailPage({
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, (max-width: 1100px) 90vw, 860px"
-                  quality={90}
+                  quality={getNewsImageQuality(article.imageUrl, 90)}
                   style={{ objectFit: "cover" }}
                 />
               </div>

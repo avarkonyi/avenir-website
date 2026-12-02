@@ -367,9 +367,13 @@ P1/P2 content and governance items:
   reintroduce "2 munkanap / 2 business days / 2 Werktage",
   "24 hours", or "quote by the next business day" wording.
 - The homepage "Referenciák" section may show only explicitly approved public
-  references. Current approved source reference: AutoWallis Pest, with the
+  references. Approved source references: AutoWallis Pest, with the
   supplied logo and service chips for Objektumőrzés / Recepciós és
-  portaszolgálat only. The card may link to the approved website URL, but
+  portaszolgálat only; FoxPost Kft. and PRÄZI-HUNGARIA Kft., each with
+  Objektumőrzés only (signed consents dated 26 November 2026, owner-confirmed
+  service scope on 28 November 2026; see `docs/verified_claims.md`). The PRÄZI
+  GROUP logo does not expand the reference beyond PRÄZI-HUNGARIA Kft.
+  Each card may link to its recorded website URL, but
   service chips remain informational tags. Do not add testimonial, case-study,
   "trusted by", performance/result, manufacturer partnership or incident-free
   wording. Broader logo wall / sector-icon decisions remain in backlog PL-029.

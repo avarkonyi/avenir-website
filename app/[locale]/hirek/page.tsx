@@ -11,7 +11,7 @@ import { Icon } from "@/components/Icon";
 import { getTranslation } from "@/lib/i18n";
 import { getPublishedNewsIndexForPublic } from "@/lib/db/queries/news";
 import { SEO_DATA } from "@/lib/seo-data";
-import { getSafePublicImageSrc } from "@/lib/safe-public-image";
+import { getNewsImageQuality, getNewsImageSrc } from "@/lib/news-presentation";
 import {
   NEWS_PUBLIC_LOCALES,
   isIndexableNewsLocale,
@@ -26,18 +26,27 @@ export const revalidate = 3600;
 
 const INDEX_COPY: Record<
   NewsPublicLocale,
-  { readonly title: string; readonly description: string; readonly h1: string }
+  {
+    readonly title: string;
+    readonly description: string;
+    readonly metaDescription?: string;
+    readonly h1: string;
+  }
 > = {
   hu: {
     title: `Hírek és tudásanyag - ${SEO_DATA.legalNameShort}`,
     description:
       "Avenir hírek, szakmai cikkek és facility management témájú tudásanyagok vállalati döntéshozóknak.",
+    metaDescription:
+      "Avenir hírek, szakmai cikkek és facility management témájú tudásanyagok vállalati döntéshozóknak, a cég és szolgáltatásai újdonságaival.",
     h1: "Hírek és tudásanyag",
   },
   en: {
     title: `News and Knowledge Base - ${SEO_DATA.legalNameShort}`,
     description:
       "Avenir news, company updates and facility-management articles for business decision-makers.",
+    metaDescription:
+      "Avenir news, company updates and facility-management articles for business decision-makers, covering our services and developments at the company.",
     h1: "News and knowledge base",
   },
   de: {
@@ -69,7 +78,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale,
     title: copy.title,
-    description: copy.description,
+    description: copy.metaDescription ?? copy.description,
     url,
     index: indexable,
     languages: newsAlternateLanguages(null, NEWS_PUBLIC_LOCALES),
@@ -182,7 +191,7 @@ export default async function NewsIndexPage({
               }}
             >
               {articles.map((article) => {
-                const imageUrl = getSafePublicImageSrc(article.imageUrl);
+                const imageUrl = getNewsImageSrc(article.imageUrl);
 
                 return (
                   <Link
@@ -206,7 +215,7 @@ export default async function NewsIndexPage({
                             alt=""
                             fill
                             sizes="(max-width: 768px) 100vw, 460px"
-                            quality={85}
+                            quality={getNewsImageQuality(article.imageUrl, 85)}
                             style={{ objectFit: "cover" }}
                           />
                           <div

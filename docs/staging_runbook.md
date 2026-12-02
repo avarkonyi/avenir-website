@@ -4,6 +4,27 @@ Last updated: 2026-05-28
 
 ## Purpose
 
+### Public-data cache follow-up (28 November 2026, prepared locally)
+
+The Neon quota/crawler investigation is recorded in
+`docs/audits/2026-11-28/neon-compute-cache.md`. Public service, certification
+and position reads now use a daily Next Data Cache; news uses one shared
+hourly snapshot with publication-time filtering after reads. Existing CMS
+mutations expire the data tag before refreshing public paths; news mutations
+also expire the news tag. Admin/contact/session reads and writes are not cached.
+
+Cache keys separate DB host/database, environment/deployment and Git revision without
+credentials. Direct DB content updates outside CMS still require the normal
+reviewed rebuild/release or explicit cache invalidation; do not assume the
+next hourly HTML regeneration refreshes a daily data entry. Build checks must
+use the real staging DB. Exhausted quota is not a reason to bypass readiness
+checks, inject fixtures or change `.env.local` to production.
+
+After release, count fixed-name `[public-data] cache-miss query=...` logs and
+compare Neon active hours across a representative day. Do not log query
+arguments or contact data. The reference-card release remains gated on a
+successful real build and tests.
+
 This document defines how development, staging, preview, database migrations, QA, and production deployment should work for the Avenir website.
 
 The goal is simple:
