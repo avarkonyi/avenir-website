@@ -139,7 +139,8 @@ export function GoogleAnalytics() {
       window.gtag("event", "page_view", {
         send_to: MEASUREMENT_ID,
         ...fields,
-        page_title: document.title,
+        // App Router can stream metadata after the route effect has run.
+        page_title: document.title.trim() || document.querySelector("main h1")?.textContent?.trim() || "Avenir",
       });
     }, 0);
 
